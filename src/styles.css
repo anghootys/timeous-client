@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  color-scheme: light;
+
+  --header-height: 75px;
+
+  --font-container-size: 32cqw;
+}
+
+@theme {
+  --font-jetbrains: "JetBrains Mono", sans-serif;
+  --font-antonio: "Antonio", sans-serif;
+  --font-big-shoulders: "BigShoulders", sans-serif;
+
+  --text-full: var(--font-container-size)
+}
+
+@theme static {
+  --color-success: var(--color-green-800);
+  --color-danger: var(--color-red-800);
+  --color-op-success: var(--color-green-300);
+  --color-op-danger: var(--color-red-300);
+
+  --color-theme: var(--color-neutral-50);
+  --color-theme-shadow: oklch(98.5% 0 0 / 0.1);
+  --color-op-theme: var(--color-neutral-800);
+  --color-op-theme-shadow: oklch(26.9% 0 0 / 0.1);
+}
+
+
+@layer theme {
+  .dark {
+    --color-success: var(--color-green-300);
+    --color-danger: var(--color-red-300);
+    --color-op-success: var(--color-green-800);
+    --color-op-danger: var(--color-red-800);
+
+    --color-theme: var(--color-neutral-800);
+    --color-theme-shadow: oklch(26.9% 0 0 / 0.1);
+    --color-op-theme: var(--color-neutral-50);
+    --color-op-theme-shadow: oklch(98.5% 0 0 / 0.1);
+  }
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100vdw;
+  height: 100vdh;
+  scroll-behavior: unset;
+}
+
+.toaster {
+  pointer-events: auto;
+  margin: 12px 8px;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-family: "JetBrains Mono", sans-serif;
+  font-size: .8rem;
+  letter-spacing: -1px;
+  max-width: 85%;
+  width: fit-content;
+  background-color: var(--color-op-theme);
+  color: var(--color-theme);
+  fill: var(--color-theme);
+  box-shadow: 2px 2px 1px 0 var(--color-theme-shadow);
+  backdrop-filter: blur(2px);
+}
+
+.toaster > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+}
+
+.toaster .icon {
+  flex-shrink: 0;
+  flex-grow: 0;
+}
+
+.toaster .content {
+  margin-top: 3px;
+  width: 100%;
+}
+
+@keyframes swap_in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

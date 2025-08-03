@@ -1,0 +1,67 @@
+<aside class="px-5 mt-3 grid grid-cols-1 gap-5">
+  <div>
+    <h1 class="font-jetbrains text-theme font-black text-2xl">
+      Connectivity
+    </h1>
+    <h2 class="font-jetbrains text-theme/50">
+      In this section you can configure Timeous board IP Address.
+    </h2>
+  </div>
+
+  <div class="w-full">
+    <label class="text-theme text-sm text-bold" for="TimeousBoardIP">Timeous Board IP Address:</label>
+    <input (keydown.enter)="connectToBoard()" class="w-full h-[40px] border border-theme/50 rounded-sm mt-2 text-theme placeholder:text-theme px-2 disabled:bg-theme/50 disabled:border-0" id="TimeousBoardIP"
+           placeholder="(ex 192.168.10.1)"
+           [disabled]="connectionStatus() == ConnectionState.CONNECTING || connectionStatus() == ConnectionState.CONNECTED"
+           type="text" [(ngModel)]="boardIPAddress">
+    @if (ipAddressSuccess()) {
+      <small class="text-op-success">
+        {{ipAddressSuccess()}}
+      </small>
+    }
+    @if (ipAddressError()) {
+      <small class="text-op-danger">
+        {{ipAddressError()}}
+      </small>
+    }
+  </div>
+
+  <div class="grid grid-cols-2 gap-2" [ngClass]="{'grid-cols-2': connectionStatus() != ConnectionState.CONNECTED, 'grid-cols-1': connectionStatus() == ConnectionState.CONNECTED}">
+    <icon-button (click)="changeIPAddress()">
+      Change
+      <div class="fill-theme" ngProjectAs="icon">
+        <svg height="24px" viewBox="0 -960 960 960" width="24px" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M210-74q-57.12 0-96.56-39.44Q74-152.88 74-210v-540q0-57.13 39.44-96.56Q152.88-886 210-886h433q27.23 0 52.25 10.09Q720.27-865.83 739-846l107 107q19.83 18.73 29.91 43.75Q886-670.23 886-643v433q0 57.12-39.44 96.56Q807.13-74 750-74H210Zm269.94-173q52.06 0 88.56-36.44t36.5-88.5q0-52.06-36.44-88.56t-88.5-36.5q-52.06 0-88.56 36.44t-36.5 88.5q0 52.06 36.44 88.56t88.5 36.5ZM315-543h236q27.6 0 47.8-19.5Q619-582 619-611v-34q0-29-20.2-48.5T551-713H315q-29 0-48.5 19.5T247-645v34q0 29 19.5 48.5T315-543Z"/>
+        </svg>
+      </div>
+    </icon-button>
+
+    @switch (connectionStatus()) {
+      @case (ConnectionState.DISCONNECTED) {
+        <icon-button (click)="connectToBoard()">
+          Connect
+          <div class="fill-theme" ngProjectAs="icon">
+            <svg height="24px" viewBox="0 -960 960 960" width="24px" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M138-560q0 54 18 106t53 98q13 17 13 38.5T207-281q-15 15-36.5 14T136-285q-46-60-72-130.5T38-560q0-75 24.5-145T137-837q13-17 34-17t36 15q15 15 15 36.5T209-764q-35 46-53 98t-18 106Zm154 0q0 24 6 47.5t21 48.5q11 19 11 40t-15 36q-15 15-36 14t-33-17q-28-36-41.5-76T191-560q0-44 13-86.5t43-82.5q12-16 32.5-17t35.5 14q15 15 15 35.5T319-657q-14 24-20.5 49t-6.5 48Zm108 397-16 46q-6 16-19.5 25T335-83q-29 0-44.5-23t-5.5-49l116-303q-20-16-34-42t-14-60q0-53 37-90t90-37q53 0 90 37t37 90q0 34-14 59t-34 43l116 304q10 26-6 48.5T626-83q-17 0-31-10t-20-25l-16-45H400Zm35-90h90l-45-121-45 121Zm233-307q0-24-6-47.5T641-656q-11-19-11-39.5t15-35.5q15-15 35.5-14.5T713-729q30 40 43 82.5t13 86.5q0 44-13 86.5T713-391q-12 16-32.5 16.5T645-389q-15-15-15-35t11-39q14-24 20.5-49t6.5-48Zm154 0q0-54-18-106t-53-98q-13-17-13-38.5t15-36.5q15-15 35.5-15t34.5 16q49 62 74 132.5T922-560q0 75-24 145t-74 132q-13 17-34.5 17T753-281q-15-15-15-36.5t13-38.5q35-46 53-98t18-106Z"/>
+            </svg>
+          </div>
+        </icon-button>
+      }
+      @case (ConnectionState.CONNECTING) {
+        <icon-button>
+          Connect
+          <div class="fill-theme" ngProjectAs="icon">
+            <div class="animate-spin">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M480-34q-92.52 0-173.73-35.08-81.21-35.07-141.66-95.53-60.46-60.45-95.53-141.66Q34-387.48 34-480q0-93.14 35.06-173.88 35.07-80.74 95.5-141.43Q225-856 306.24-891q81.24-35 173.76-35 27.52 0 47.76 20.24Q548-885.53 548-858q0 27.53-20.24 47.76Q507.52-790 480-790q-129.35 0-219.67 90.25Q170-609.49 170-480.25 170-351 260.25-260.5q90.26 90.5 219.5 90.5Q609-170 699.5-260.33 790-350.65 790-480q0-27.52 20.24-47.76Q830.47-548 858-548q27.53 0 47.76 20.24Q926-507.52 926-480q0 92.52-35.06 173.77-35.07 81.25-95.5 141.74Q735-104 654.14-69 573.28-34 480-34Z"/></svg>
+            </div>
+          </div>
+        </icon-button>
+      }
+    }
+
+  </div>
+</aside>
+
+

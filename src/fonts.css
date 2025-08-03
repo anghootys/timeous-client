@@ -1,0 +1,136 @@
+/*JetBrains Mono*/
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 300;
+  font-style: normal;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 300;
+  font-style: italic;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-lightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-style: normal;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-style: italic;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-style: normal;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-style: italic;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-MediumItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-style: normal;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-style: italic;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-SemiBoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 700;
+  font-style: normal;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 700;
+  font-style: italic;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-BoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 800;
+  font-style: normal;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-ExtraBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 800;
+  font-style: italic;
+  src: url("/assets/fonts/JetBrains_Mono/static/JetBrainsMono-ExtraBoldItalic.ttf") format("truetype");
+}
+
+/*Antonio*/
+
+@font-face {
+  font-family: "Antonio";
+  font-weight: 200;
+  font-style: normal;
+  src: url("/assets/fonts/Antonio/static/Antonio-ExtraLight.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Antonio";
+  font-weight: 300;
+  font-style: normal;
+  src: url("/assets/fonts/Antonio/static/Antonio-Light.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Antonio";
+  font-weight: 400;
+  font-style: normal;
+  src: url("/assets/fonts/Antonio/static/Antonio-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Antonio";
+  font-weight: 500;
+  font-style: normal;
+  src: url("/assets/fonts/Antonio/static/Antonio-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Antonio";
+  font-weight: 600;
+  font-style: normal;
+  src: url("/assets/fonts/Antonio/static/Antonio-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Antonio";
+  font-weight: 700;
+  font-style: normal;
+  src: url("/assets/fonts/Antonio/static/Antonio-Bold.ttf") format("truetype");
+}
+
+/*BigShoulders*/
+@font-face {
+  font-family: "BigShoulders";
+  font-weight: 900;
+  font-style: normal;
+  src: url("/assets/fonts/BigShoulders/static/BigShoulders-ExtraBold.ttf") format("truetype");
+}

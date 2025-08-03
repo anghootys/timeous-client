@@ -1,0 +1,16 @@
+<header class="w-vw h-(--header-height) flex justify-between items-center px-5 text-lg">
+  <app-brand/>
+
+  <div class="flex justify-start items-center gap-5">
+    <app-connection-status (click)="openSettingsMenu()"/>
+
+    <app-theme-mode/>
+  </div>
+</header>
+
+
+<slide-up-wrapper [(isOpen)]="isSettingsOpen">
+  <ng-template #content>
+    <app-connectivity-settings/>
+  </ng-template>
+</slide-up-wrapper>

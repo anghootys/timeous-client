@@ -1,0 +1,14 @@
+<div #blurBack class="fixed w-dvw h-dvh z-10 left-0 top-0" [ngStyle]="{'backdrop-filter': `blur(${blurValue()}px)`}" (click)="closeSlideUp()">
+
+</div>
+
+<div #slider class="fixed z-20 w-dvw h-dvh left-0 bg-op-theme rounded-t-lg overflow-hidden" [ngStyle]="{bottom: `${sliderPosition()}px`}" (touchstart)="handleSliderTouch($event)" (touchmove)="moveSliderOnTouch($event)" (touchend)="changeSlideState()">
+  <div class="w-full h-[35px] flex justify-center items-center" >
+    <div class="w-[75px] h-[5px] rounded bg-theme">
+
+    </div>
+  </div>
+  <div class="locator">
+
+  </div>
+</div>

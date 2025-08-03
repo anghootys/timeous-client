@@ -1,0 +1,26 @@
+<div class="w-full flex flex-col gap-5">
+
+  <h1 class="text-theme font-jetbrains font-bold text-xl">
+    RTC Time
+  </h1>
+
+  <div class="flex flex-col justify-center items-center gap-1">
+    <h2 class="font-big-shoulders font-extrabold text-4xl">
+      <span class="w-8 inline-block text-center">
+        {{ hour() }}
+      </span>
+      :
+      <span class="w-8 inline-block text-center">
+        {{ minute() }}
+      </span>
+      :
+      <span class="w-8 inline-block text-center">
+        {{ second() }}
+      </span>
+    </h2>
+    <h3 class="font-light text-lg" style="letter-spacing: -1px">
+      {{ rtcTime().date }}
+    </h3>
+  </div>
+
+</div>

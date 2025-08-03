@@ -1,0 +1,75 @@
+<div class="w-full flex flex-col gap-5">
+
+  <div class="flex items-center justify-between">
+    <h1 class="text-theme font-jetbrains font-bold text-xl">
+      Scheduler Timer
+    </h1>
+
+    @if (!isEditMode()) {
+      <div class="fill-theme" (click)="enterEditMode()">
+        <svg height="24px" viewBox="0 -960 960 960" width="24px" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M209-210h58l315-315-56-57-317 318v54ZM142-74q-29 0-48.5-19.5T74-142v-123q0-26.86 10.2-52.01Q94.39-342.16 114-362l497.32-497.32Q624-873 641.47-879.5 658.93-886 677-886q17.74 0 34.87 6.5T744-860l117 115q14 14 20 31.48 6 17.49 6 36.47 0 18.05-6.5 35.55Q874-624 860-611L364-114q-19.84 19.61-44.99 29.8Q293.86-74 267-74H142Zm594-603-58-58 58 58ZM554-554l-28-28 56 57-28-29Z"/>
+        </svg>
+      </div>
+    }
+  </div>
+
+  <div (touchcancel)="handleTouchStart($event)" (touchstart)="handleTouchStart($event)"
+       class="flex justify-between items-center text-theme font-big-shoulders">
+    @if (isEditMode()) {
+      <div class="grow-0 flex-none shrink-0 text-center text-8xl text-full w-1/2"
+           (touchmove)="changeHourOnTouch($event)">
+        {{ schedulerTimer().hour | timeToText }}
+      </div>
+
+      <div class="grow-0 text-2xl">
+        :
+      </div>
+
+      <div class="grow-0 flex-none shrink-0 text-center text-8xl text-full w-1/2"
+           (touchmove)="changeMinuteOnTouch($event)">
+        {{ schedulerTimer().minute | timeToText }}
+      </div>
+    } @else {
+      <div class="grow-0 flex-none shrink-0 text-center text-8xl text-full w-1/2">
+        {{ schedulerTimer().hour | timeToText }}
+      </div>
+
+      <div class="grow-0 flex-none text-2xl">
+        :
+      </div>
+
+      <div class="grow-0 flex-none shrink-0 text-center text-8xl text-full w-1/2">
+        {{ schedulerTimer().minute | timeToText }}
+      </div>
+    }
+  </div>
+
+  @if (isEditMode()) {
+    <div class="grid grid-cols-2 gap-2">
+      <icon-button (click)="syncScheduler()">
+        Sync
+
+        <div ngProjectAs="icon" class="fill-theme"
+             [ngClass]="{'animate-spin': syncStatus() == SyncSchedulerTimerState.SYNCING}">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px">
+            <path
+              d="M453-355q-18-4-34.5-12.5T389-389q-18.54-18.14-27.77-41.07T352-479q0-8 .8-15.48T356-510q4-16.67-2-32.33Q348-558 331.65-564q-16.65-6-33.13.59Q282.04-556.82 277-539q-4 14.33-6.5 29.17Q268-495 268-480q0 41.7 16.03 80.76Q300.05-360.19 330-330q25 25 55.5 40t65.5 19h1q-11 13-11 29.5t12.14 29.5q13.15 12 29 12Q498-200 511-212l53-53q20-20.36 20-48.68T564-362l-52-52q-12.45-12-29.23-12Q466-426 454-414q-13 13-13 30.5t13 29.5l-1-1Zm54-250q19 4 35 12.5t29 21.5q18.54 18.14 27.77 41.07T608-481q0 7-.5 15.5T605-450q-5 17 .5 32.5t21.37 22.5q17.13 7 32.61.14Q674.96-401.73 681-419q5.5-14 8.25-29.5t2.75-31.24q0-41.86-16.5-81.06T630-630q-25-24-55.5-39.5T509-689h-1q11-13 11-29.5T506.86-748q-13.15-12-29-12Q462-760 449-748l-53 53q-20 20.36-20 48.68T396-598l52 52q12.45 12 29.23 12Q494-534 506-546q13-13 13-30.5T506-606l1 1ZM480-34q-93 0-174.49-34.58-81.48-34.59-141.91-95.02-60.43-60.43-95.02-141.91Q34-387 34-480q0-93 34.58-174.49 34.59-81.48 95.02-141.91 60.43-60.43 141.91-95.02Q387-926 480-926q93 0 174.49 34.58 81.48 34.59 141.91 95.02 60.43 60.43 95.02 141.91Q926-573 926-480q0 93-34.58 174.49-34.59 81.48-95.02 141.91-60.43 60.43-141.91 95.02Q573-34 480-34Z"/>
+          </svg>
+        </div>
+      </icon-button>
+
+      <icon-button (click)="cancelEditMode()">
+        Cancel
+        <div ngProjectAs="icon" class="fill-theme">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px">
+            <path
+              d="m480-406 97 97q15 15 36.5 15t37.5-16q16-16 16-37t-16-37l-97-96 97-97q15-15 15.5-36.5T651-651q-16-16-37-16t-37 16l-97 97-97-97q-15-15-36-15.5T310-651q-16 16-16 37t16 37l96 97-97 97q-15 15-15 36t16 37q16 16 37 16t37-16l96-96Zm0 372q-93 0-174.5-34.5t-142-95q-60.5-60.5-95-142T34-480q0-93 34.5-174.5t95-142q60.5-60.5 142-95T480-926q93 0 174.5 34.5t142 95q60.5 60.5 95 142T926-480q0 93-34.5 174.5t-95 142q-60.5 60.5-142 95T480-34Z"/>
+          </svg>
+        </div>
+      </icon-button>
+    </div>
+  }
+
+</div>
