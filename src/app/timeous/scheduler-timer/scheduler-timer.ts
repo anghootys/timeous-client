@@ -21,37 +21,40 @@ import {ToasterService} from '../../shared/components/toaster/toaster-service';
 })
 export class SchedulerTimer extends SubscriptionSafety implements OnDestroy {
   protected isEditMode = signal<boolean>(false);
-
+  protected readonly SyncSchedulerTimerState = SyncSchedulerTimerState;
   private schedulerService = inject(Scheduler);
   protected schedulerTimer = signal<ISchedulerTimer>(this.schedulerService.timer);
   protected syncStatus = signal<SyncSchedulerTimerState>(this.schedulerService.syncStatus);
   private lastTimerSnapshot = signal<ISchedulerTimer>(this.schedulerService.timer);
   private schedulerTimerSnapshot = this.schedulerService.timer;
   private touchService = inject(TouchService);
-
   private schedulerAPI = inject(SchedulerApi);
-
   private connectivityService = inject(ConnectivityService);
   private connectionStatus = signal<ConnectionState>(this.connectivityService.status);
-
   private toast = inject(ToasterService);
 
   constructor() {
     super();
 
-    this.registerSubscription(this.schedulerService.timer$.subscribe(timer => this.schedulerTimer.set(timer)));
-    this.registerSubscription(this.schedulerService.syncStatus$.subscribe(syncStatus => () => {
-      if (syncStatus === SyncSchedulerTimerState.IDLE && this.syncStatus() === SyncSchedulerTimerState.SYNCING) {
-        this.isEditMode.set(false);
-      }
-      this.syncStatus.set(syncStatus);
-    }));
-    this.registerSubscription(this.connectivityService.status$.subscribe(status => {
-      if (status === ConnectionState.CONNECTED && this.connectionStatus() !== ConnectionState.CONNECTED) {
-        this.updateSchedulerTimer();
-      }
-      this.connectionStatus.set(status);
-    }));
+    this.registerSubscription(
+      this.schedulerService.timer$.subscribe(timer => this.schedulerTimer.set(timer)),
+      this.schedulerService.syncStatus$.subscribe(syncStatus => {
+        if (syncStatus === SyncSchedulerTimerState.IDLE && this.syncStatus() === SyncSchedulerTimerState.SYNCING) {
+          this.isEditMode.set(false);
+        }
+        this.syncStatus.set(syncStatus);
+      }),
+      this.connectivityService.status$.subscribe(status => {
+        if (status === ConnectionState.CONNECTED && this.connectionStatus() !== ConnectionState.CONNECTED) {
+          this.updateSchedulerTimer();
+        }
+        this.connectionStatus.set(status);
+      })
+    );
+  }
+
+  ngOnDestroy() {
+    this.unsubscribeSubscriptions();
   }
 
   protected updateSchedulerTimer() {
@@ -59,10 +62,6 @@ export class SchedulerTimer extends SubscriptionSafety implements OnDestroy {
       hour: +schedulerTimer.time.split(":")[0],
       minute: +schedulerTimer.time.split(":")[1]
     })));
-  }
-
-  ngOnDestroy() {
-    this.unsubscribeSubscriptions();
   }
 
   protected syncScheduler() {
@@ -123,6 +122,4 @@ export class SchedulerTimer extends SubscriptionSafety implements OnDestroy {
 
     this.schedulerTimer.update(x => ({...x, minute: m}));
   }
-
-  protected readonly SyncSchedulerTimerState = SyncSchedulerTimerState;
 }
