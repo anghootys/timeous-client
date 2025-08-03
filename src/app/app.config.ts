@@ -2,7 +2,7 @@ import {
   ApplicationConfig, inject,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
-  provideZonelessChangeDetection
+  provideZonelessChangeDetection, isDevMode
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
@@ -11,6 +11,7 @@ import {provideHttpClient, withFetch, withInterceptors, withNoXsrfProtection} fr
 import {rtcTimeSyncInterceptor} from './shared/interceptors/rtc-time-sync-interceptor';
 import {noCacheInterceptor} from './shared/interceptors/no-cache-interceptor';
 import {ToasterService} from './shared/components/toaster/toaster-service';
+import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,6 +23,9 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => inject(ToasterService).init()),
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes)
+    provideRouter(routes), provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            registrationStrategy: 'registerWhenStable:30000'
+          })
   ]
 };

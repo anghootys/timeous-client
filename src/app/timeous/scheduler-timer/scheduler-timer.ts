@@ -40,7 +40,12 @@ export class SchedulerTimer extends SubscriptionSafety implements OnDestroy {
     super();
 
     this.registerSubscription(this.schedulerService.timer$.subscribe(timer => this.schedulerTimer.set(timer)));
-    this.registerSubscription(this.schedulerService.syncStatus$.subscribe(syncStatus => this.syncStatus.set(syncStatus)));
+    this.registerSubscription(this.schedulerService.syncStatus$.subscribe(syncStatus => () => {
+      if (syncStatus === SyncSchedulerTimerState.IDLE && this.syncStatus() === SyncSchedulerTimerState.SYNCING) {
+        this.isEditMode.set(false);
+      }
+      this.syncStatus.set(syncStatus);
+    }));
     this.registerSubscription(this.connectivityService.status$.subscribe(status => {
       if (status === ConnectionState.CONNECTED && this.connectionStatus() !== ConnectionState.CONNECTED) {
         this.updateSchedulerTimer();

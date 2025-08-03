@@ -1,5 +1,4 @@
-import { Component } from '@angular/core';
-import {ConnectionStatus} from './connection-status/connection-status';
+import {Component} from '@angular/core';
 import {Header} from './header/header';
 import {MainContainer} from './main-container/main-container';
 import {SectionContainer} from './main-container/section-container/section-container';
@@ -10,7 +9,6 @@ import {Dashboard} from './dashboard/dashboard';
 @Component({
   selector: 'app-timeous',
   imports: [
-    ConnectionStatus,
     Header,
     MainContainer,
     SectionContainer,

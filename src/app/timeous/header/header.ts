@@ -3,7 +3,6 @@ import {ConnectionStatus} from '../connection-status/connection-status';
 import {ThemeModeView} from '../theme-mode/theme-mode-view.component';
 import {Brand} from './brand/brand';
 import {SlideUpWrapper} from '../../shared/components/slide-up/slide-up-wrapper/slide-up-wrapper';
-import {IconButton} from '../../shared/components/icon-button/icon-button';
 import {ConnectivitySettings} from './connectivity-settings/connectivity-settings';
 
 @Component({
@@ -13,7 +12,6 @@ import {ConnectivitySettings} from './connectivity-settings/connectivity-setting
     ThemeModeView,
     Brand,
     SlideUpWrapper,
-    IconButton,
     ConnectivitySettings
   ],
   templateUrl: './header.html',

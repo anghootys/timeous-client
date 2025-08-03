@@ -3,7 +3,7 @@ import {Proxy} from './proxy';
 
 export interface ISchedulerTimerDTO {
   time: string;
-};
+}
 
 @Injectable({
   providedIn: 'root'
