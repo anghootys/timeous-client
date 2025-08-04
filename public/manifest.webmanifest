@@ -1,6 +1,6 @@
 {
-  "name": "Timeous-client",
-  "short_name": "Timeous-client",
+  "name": "Timeous",
+  "short_name": "Timeous",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
